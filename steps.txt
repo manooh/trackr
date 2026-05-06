@@ -1,0 +1,28 @@
+# Create empty .NET project
+dotnet new web -n Trackr.Api -o src/Trackr.Api
+
+# add controller support in Program.cs
+builder.Services.AddControllers();
+app.MapControllers();
+
+# add minimal controller
+
+# create solutions file and add to solution (already done??)
+dotnet new sln -n Trackr
+
+
+# Create Git repo
+git init
+
+# build
+dotnet build trackr.sln 
+
+# run in bg
+dotnet run --project src/Trackr.Api/Trackr.Api.csproj &
+
+# test if it is working
+curl http://localhost:5168/api/deployments
+
+
+
+
