@@ -19,6 +19,17 @@ public sealed class DeploymentsApiTests
     };
 
     [Fact]
+    public async Task HealthCheck_ReturnsOk()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/health");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
     public async Task CreateDeployment_ReturnsCreatedDeploymentWithLocation()
     {
         using var factory = CreateFactory();
