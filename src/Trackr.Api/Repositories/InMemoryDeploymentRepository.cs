@@ -2,11 +2,17 @@ using Trackr.Api.Models;
 
 namespace Trackr.Api.Repositories;
 
+/// <summary>
+/// Thread-safe in-memory deployment repository seeded from configuration.
+/// </summary>
 public sealed class InMemoryDeploymentRepository : IDeploymentRepository
 {
     private readonly List<Deployment> _deployments;
     private readonly object _lock = new();
 
+    /// <summary>
+    /// Creates an in-memory repository and loads seed deployments from configuration.
+    /// </summary>
     public InMemoryDeploymentRepository(IConfiguration configuration)
     {
         _deployments = configuration
@@ -14,6 +20,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
             .Get<List<Deployment>>() ?? [];
     }
 
+    /// <inheritdoc />
     public Task<IReadOnlyCollection<Deployment>> GetAllAsync(
         string? environment = null,
         string? serviceName = null,
@@ -49,6 +56,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
         }
     }
 
+    /// <inheritdoc />
     public Task<Deployment?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         lock (_lock)
@@ -58,6 +66,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
         }
     }
 
+    /// <inheritdoc />
     public Task<Deployment?> GetLatestAsync(
         string? environment = null,
         CancellationToken cancellationToken = default)
@@ -77,6 +86,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
         }
     }
 
+    /// <inheritdoc />
     public Task<Deployment> AddAsync(
         CreateDeploymentRequest request,
         CancellationToken cancellationToken = default)
@@ -101,6 +111,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
         }
     }
 
+    /// <inheritdoc />
     public Task<Deployment?> UpdateStatusAsync(
         Guid id,
         UpdateDeploymentStatusRequest request,
@@ -124,6 +135,7 @@ public sealed class InMemoryDeploymentRepository : IDeploymentRepository
         }
     }
 
+    /// <inheritdoc />
     public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         lock (_lock)
