@@ -13,6 +13,7 @@ Trackr is a small C#/.NET 8 REST API for tracking deployment status across servi
 ## Prerequisites
 
 - .NET 8 SDK
+- Docker, if you want to run the API in a container
 
 ## Build
 
@@ -41,6 +42,35 @@ Swagger UI is available in development at:
 
 ```text
 http://localhost:5000/swagger
+```
+
+## Docker
+
+Run the API with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+This builds the image and starts the API at `http://localhost:5000`, with Swagger UI at `/swagger`.
+
+Stop and remove the Compose container:
+
+```bash
+docker compose down
+```
+
+To build and run the image manually:
+
+```bash
+docker build -t trackr-api .
+```
+
+```bash
+docker run --rm -p 5000:8080 \
+  -e ASPNETCORE_ENVIRONMENT=Development \
+  --name trackr-api \
+  trackr-api
 ```
 
 ## Test
